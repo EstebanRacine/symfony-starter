@@ -1,0 +1,23 @@
+
+services:
+  web:
+    environment:
+      - APP_ENV=dev
+      - APP_DEBUG=1
+    volumes:
+      - .:/var/www/html:rw
+      - /var/www/html/vendor
+      - /var/www/html/var
+    ports:
+      - "8080:80"
+
+###> doctrine/doctrine-bundle ###
+  database:
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: symfony_db
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: symfony
+###< doctrine/doctrine-bundle ###

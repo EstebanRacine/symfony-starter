@@ -1,0 +1,32 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Dépendances (seront installées dans le conteneur)
+vendor/
+node_modules/
+
+# Cache et logs
+var/cache/
+var/log/
+var/sessions/
+
+# Fichiers temporaires
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+docker-compose.override.yml

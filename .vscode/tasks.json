@@ -1,0 +1,64 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Symfony: Start Development Server",
+			"type": "shell",
+			"command": "symfony",
+			"args": [
+				"server:start"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": true
+		},
+		{
+			"label": "Docker: Build and Start",
+			"type": "shell",
+			"command": "docker-compose",
+			"args": [
+				"up",
+				"-d",
+				"--build"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": true
+		},
+		{
+			"label": "Composer: Install Dependencies",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"install"
+			],
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Docker: Deploy Production",
+			"type": "shell",
+			"command": "docker-compose",
+			"args": [
+				"-f",
+				"compose.prod.yaml",
+				"up",
+				"-d",
+				"--build"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": true
+		},
+		{
+			"label": "Database: Initialize",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"init-db.sh"
+			],
+			"group": "build",
+			"problemMatcher": []
+		}
+	]
+}

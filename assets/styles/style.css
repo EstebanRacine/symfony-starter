@@ -1,0 +1,92 @@
+/* Symfony WorldSkills Starter - Custom Styles */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --worldskills-blue: #0066cc;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+h1.display-4 {
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background: linear-gradient(45deg, var(--success-color), #20c997);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+}
+
+.alert-success .alert-heading {
+    color: white;
+    font-weight: 600;
+}
+
+.alert-success hr {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+ul.list-unstyled li {
+    background: white;
+    margin: 0.5rem 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--worldskills-blue);
+}
+
+ul.list-unstyled li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.lead {
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Animation pour l'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container > * {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin-top: 1rem;
+        padding: 1.5rem;
+    }
+    
+    h1.display-4 {
+        font-size: 2.5rem;
+    }
+}

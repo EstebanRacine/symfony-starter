@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: symfony_prod
+    ports:
+      - "80:80"
+    depends_on:
+      - database
+    environment:
+      - APP_ENV=prod
+      - APP_DEBUG=0
+      - DATABASE_URL=mysql://symfony:${MYSQL_PASSWORD}@database:3306/symfony_db
+    volumes:
+      - ./var/log:/var/www/html/var/log
+    restart: unless-stopped
+
+  database:
+    image: mysql:8.0
+    container_name: symfony_db_prod
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: symfony_db
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  db_data:
+    driver: local

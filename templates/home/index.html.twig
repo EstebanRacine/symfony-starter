@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 text-primary">{{ title }}</h1>
+            <div class="alert alert-success mt-4" role="alert">
+                <h4 class="alert-heading">✅ Succès !</h4>
+                <p>{{ message }}</p>
+                <hr>
+                <small class="mb-0">Déployé le {{ timestamp|date('d/m/Y à H:i:s') }}</small>
+            </div>
+            <div class="mt-4">
+                <p class="lead">Template prêt pour les compétitions WorldSkills</p>
+                <ul class="list-unstyled mt-3">
+                    <li>📦 Symfony 7.3</li>
+                    <li>🐳 Docker configuré</li>
+                    <li>🚀 CI/CD GitHub Actions</li>
+                    <li>🛠️ MySQL + Doctrine ORM</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
